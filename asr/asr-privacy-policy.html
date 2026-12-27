@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TapeInk — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --card: #f6f8fa;
+      --accent: #0969da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --card: #161b22;
+        --accent: #58a6ff;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--fg);
+      background: var(--bg);
+      margin: 0;
+      padding: 32px 20px 64px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 2rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p, li {
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 1.35rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .callout {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 1.25rem 0;
+    }
+    a {
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for TapeInk</h1>
+    <p class="meta">
+      <strong>App Name:</strong> TapeInk (<code>com.lyxlyn.tapeink</code>)<br />
+      <strong>Effective Date:</strong> December 27, 2026<br />
+      <strong>Last Updated:</strong> December 27, 2026
+    </p>
+
+    <div class="callout">
+      <strong>Summary:</strong> TapeInk is built with a privacy-first design. We do not require account creation, do not display ads, and do not sell your data. Offline recordings and transcripts stay 100% on your device. Optional Cloud Pro transcription and AI text features process audio/text ephemerally in memory and never store your content on our servers.
+    </div>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <ul>
+      <li><strong>No Account Data:</strong> TapeInk does not require sign-up or login. We do not collect your name, email address, phone number, or password.</li>
+      <li><strong>No Advertising or Cross-App Tracking:</strong> TapeInk contains no third-party ad SDKs and does not track you across other apps or websites.</li>
+      <li><strong>No Call Recording:</strong> TapeInk does not record phone calls.</li>
+    </ul>
+
+    <h2>2. Local (On-Device) Processing &amp; Storage</h2>
+    <p>
+      When you use TapeInk in <strong>Offline Mode</strong>, all voice recordings, imported media, speech-to-text transcription, and notes are processed and stored locally on your device. No audio or transcript leaves your device in Offline Mode.
+    </p>
+
+    <h2>3. Optional Cloud Pro &amp; AI Features (Ephemeral Processing)</h2>
+    <p>
+      TapeInk offers optional cloud-powered features—including <strong>Cloud Pro Transcription</strong>, <strong>URL Media Import</strong>, and <strong>Text AI</strong> (Summarization, Subtitle Translation, and Ask AI). These features only run when you explicitly trigger them:
+    </p>
+    <ul>
+      <li><strong>Audio &amp; Transcript Content:</strong> Compressed audio or transcript text is transmitted over HTTPS (TLS-encrypted in transit) through our stateless Cloudflare Workers proxy to third-party AI inference providers (such as Groq) strictly to generate the requested transcript, summary, translation, or answer.</li>
+      <li><strong>Zero Content Retention:</strong> Audio and transcript payloads are processed ephemerally in memory and are <strong>immediately discarded</strong> once the response is returned. We do not store, archive, or log your recordings or transcripts on our servers.</li>
+      <li><strong>No Model Training:</strong> Your audio and text sent via API are not used by us to train AI models.</li>
+    </ul>
+
+    <h2>4. Device Identifiers, Anti-Abuse &amp; Billing</h2>
+    <p>
+      To provide free trial minutes, enforce subscription/top-up quotas, and protect our cloud infrastructure from abuse without requiring user accounts, we process minimal technical data:
+    </p>
+    <ul>
+      <li><strong>Hashed Device Identifier &amp; Play Integrity:</strong> We use the Google Play Integrity API to verify genuine app installations and store a salted cryptographic hash of a device identifier alongside your remaining cloud quota and subscription status.</li>
+      <li><strong>In-App Purchases (Google Play Billing):</strong> All subscriptions and top-up packs are processed exclusively by Google Play. We never receive or store your payment card or billing address. We verify Google Play purchase tokens server-side and store only a hashed purchase token, product ID, entitlement status, and expiration timestamp to deliver and restore your purchases.</li>
+    </ul>
+
+    <h2>5. Device Permissions Explained</h2>
+    <ul>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used only when you actively start recording audio or live dictation.</li>
+      <li><strong>Foreground Services (<code>microphone</code>, <code>dataSync</code>) &amp; Notifications:</strong> Used to keep active recordings and long transcription tasks running reliably while the screen is off or the app is in the background, with a visible status notification.</li>
+      <li><strong>Storage / Media Access:</strong> Used only when you choose to import local audio/video files or export transcripts (<code>.txt</code> / <code>.srt</code>).</li>
+      <li><strong>Optional Accessibility Service (Flow Bubble):</strong> If you explicitly enable the optional Flow Bubble feature in Android Accessibility settings, TapeInk uses the Accessibility API solely to insert your offline-dictated text into the currently focused input field. Password fields are always skipped. TapeInk does <strong>not</strong> read, log, store, or transmit your screen content or keystrokes.</li>
+    </ul>
+
+    <h2>6. Data Sharing &amp; Service Providers</h2>
+    <p>
+      We do not sell, rent, or trade your data. We rely only on essential infrastructure providers to deliver optional cloud features:
+    </p>
+    <ul>
+      <li><strong>Cloudflare (Workers &amp; Durable Objects):</strong> Edge proxy, quota/entitlement state, and request routing.</li>
+      <li><strong>Groq:</strong> Ephemeral speech-to-text and text AI inference for user-triggered Cloud Pro / AI requests.</li>
+      <li><strong>Google Play Services:</strong> Play Integrity verification and Google Play Billing.</li>
+    </ul>
+
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>On-Device Data:</strong> You have full control over all recordings, transcripts, and AI notes stored on your device. You can delete individual items inside TapeInk at any time, or remove all local data by clearing app storage or uninstalling TapeInk.</li>
+      <li><strong>Server-Side Quota Records:</strong> Because TapeInk has no user accounts, server-side records are limited to anonymous hashed device/purchase quota states. You may contact us at the email below to request deletion of any server-side quota record associated with your purchase order ID.</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>
+      TapeInk is not directed to children under the age of 13, and we do not knowingly collect personal information from children.
+    </p>
+
+    <h2>9. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in features or legal requirements. Any updates will be posted on this page with an updated "Last Updated" date.
+    </p>
+
+    <h2>10. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy or your data, please contact us at:<br />
+      <strong>Email:</strong> <a href="mailto:pegasus.lw@gmail.com">pegasus.lw@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
